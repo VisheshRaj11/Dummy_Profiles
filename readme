@@ -1,0 +1,99 @@
+# LinkedIn Clone
+
+This project is a **LinkedIn-style clone** where users can **create, update, and delete their profiles**. It demonstrates full-stack development using React, Tailwind CSS, Node.js, MySQL, and Swagger for API documentation.
+
+---
+
+## Project Overview
+
+- **Frontend:** React + Tailwind CSS  
+- **Backend:** Node.js (Express)  
+- **Database:** MySQL (MySQL Workbench)  
+- **API Documentation:** Swagger  
+- **Proxy Server:** Handles frontend requests and forwards them to the main backend via ngrok  
+
+---
+
+## Architecture
+
+Frontend (React + Tailwind) <---> Proxy Backend (localhost:4000) <---> Main Backend (localhost:3000) <---> MySQL Database
+^ ^
+| |
+Handles API requests Exposed via ngrok
+
+
+
+- `localhost:3000` → Main backend exposed to the internet via **ngrok** (`REMOTE_BASE_URL=https://abaxial-reformedly-svetlana.ngrok-free.dev`)  
+- `localhost:4000` → Proxy server that handles API requests from the frontend  
+- Frontend communicates only with the proxy server for CRUD operations  
+
+---
+
+## Features
+
+- **User Profiles:** Each profile includes:
+  - `id`
+  - `name`
+  - `headline`
+  - `connections`
+  - `location`
+  - `profileUrl`
+- **CRUD Operations:** Create, Read, Update, Delete profiles
+- **Responsive UI:** Built with React + Tailwind CSS
+- **API Documentation:** Swagger UI available at `/docs` endpoint
+- **Proxy Handling:** Frontend calls go through the proxy server
+
+---
+
+## Tech Stack
+
+- **Frontend:** React, Tailwind CSS  
+- **Backend:** Node.js, Express  
+- **Database:** MySQL Workbench  
+- **API Docs:** Swagger  
+- **Tools:** Ngrok (to expose local server), Axios (frontend API requests)
+
+---
+
+## Environment Variables
+
+Create a `.env` file in your backend root directory with the following content:
+
+```env
+HOST=localhost
+USER=root
+PASSWORD=vishesh2004
+DATABASE=mydb
+REMOTE_BASE_URL=https://abaxial-reformedly-svetlana.ngrok-free.dev
+
+```
+
+### Main Backend (Port 3000)
+```bash
+cd server
+npm run dev
+
+
+### Proxy Backend (Port 4000)
+cd server
+npm run dev2
+
+--**Frontend
+cd client
+npm install
+npm run dev
+
+API Endpoints
+
+Get All Profiles: GET /api/profiles/get-profiles
+
+Create Profile: POST /api/profiles/create-profile
+
+Update Profile: PUT /api/profiles/update-profile
+
+Delete Profile: DELETE /api/profiles/delete-profile
+
+All requests from the frontend should go through the proxy server (localhost:4000).
+
+
+Swagger UI can be accessed at http://localhost:3000/docs to view API documentation and test endpoints.
