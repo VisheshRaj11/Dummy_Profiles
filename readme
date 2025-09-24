@@ -1,3 +1,6 @@
+![Web Image](./client/src/assets/web.png)
+
+
 # LinkedIn Clone
 
 This project is a **LinkedIn-style clone** where users can **create, update, and delete their profiles**. It demonstrates full-stack development using React, Tailwind CSS, Node.js, MySQL, and Swagger for API documentation.
